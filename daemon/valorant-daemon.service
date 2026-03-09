@@ -1,0 +1,17 @@
+[Unit]
+Description=Valorant Match Reminder Daemon
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /home/pi/projects/valorant-mcp/daemon/valorant_daemon.py
+WorkingDirectory=/home/pi/projects/valorant-mcp
+Restart=always
+RestartSec=10
+User=pi
+Environment=TELEGRAM_BOT_TOKEN=your_token_here
+Environment=TELEGRAM_CHAT_ID=your_chat_id_here
+StandardOutput=append:/home/pi/.valorant-mcp/daemon.log
+StandardError=append:/home/pi/.valorant-mcp/daemon.log
+
+[Install]
+WantedBy=multi-user.target
